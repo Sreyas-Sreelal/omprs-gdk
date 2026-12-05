@@ -71,7 +71,7 @@ impl TextDraw {
     }
     /// Appears to scale text spacing to a proportional ratio.
     pub fn set_proportional(&self, set: bool) -> bool {
-        functions::TextDraw_SetSetProportional(self, set)
+        functions::TextDraw_SetProportional(self, set)
     }
     /// Sets whether a textdraw can be selected (clicked on) or not.
     pub fn set_selectable(&self, set: bool) -> bool {
