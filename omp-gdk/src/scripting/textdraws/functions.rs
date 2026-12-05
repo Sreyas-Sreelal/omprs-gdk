@@ -21,7 +21,7 @@ native!(TextDraw_SetShadow, textdraw: struct TextDraw, size: i32, -> bool);
 native!(TextDraw_SetOutline, textdraw: struct TextDraw, size: i32, -> bool);
 native!(TextDraw_SetBackgroundColor, textdraw: struct TextDraw, color: u32, -> bool);
 native!(TextDraw_SetFont, textdraw: struct TextDraw, font: i32, -> bool);
-native!(TextDraw_SetSetProportional, textdraw: struct TextDraw, set: bool, -> bool);
+native!(TextDraw_SetProportional, textdraw: struct TextDraw, set: bool, -> bool);
 native!(TextDraw_SetSelectable, textdraw: struct TextDraw, set: bool, -> bool);
 native!(TextDraw_ShowForPlayer, player: struct Player, textdraw: struct TextDraw, -> bool);
 native!(TextDraw_HideForPlayer, player: struct Player, textdraw: struct TextDraw, -> bool);
@@ -114,7 +114,7 @@ pub fn load_functions() {
     load_function!(TextDraw_SetOutline);
     load_function!(TextDraw_SetBackgroundColor);
     load_function!(TextDraw_SetFont);
-    load_function!(TextDraw_SetSetProportional);
+    load_function!(TextDraw_SetProportional);
     load_function!(TextDraw_SetSelectable);
     load_function!(TextDraw_ShowForPlayer);
     load_function!(TextDraw_HideForPlayer);
