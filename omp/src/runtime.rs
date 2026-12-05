@@ -1,4 +1,4 @@
-pub use omp_gdk::{Runtime, __terminate_event_chain};
+pub use omp_gdk::{__terminate_event_chain, Runtime};
 /// Registers the gamemode object and it's events
 #[macro_export]
 macro_rules! register {
