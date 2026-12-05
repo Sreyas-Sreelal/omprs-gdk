@@ -3,64 +3,65 @@ name: build
 on:
   pull_request:
   push:
-    branches:         
+    branches:
       - master
     paths:
       - "**.rs"
       - "**.toml"
-      - ".github/workflows/build.yml" 
-env: 
+      - "Cargo.lock"
+      - ".github/workflows/build.yml"
+
+env:
   CARGO_TERM_COLOR: always
   RUSTFLAGS: "-Dwarnings"
 
 jobs:
   build:
-    name: Build
-
+    name: Build (${{ matrix.target }})
     runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
-        toolchain:
-          - stable-i686
-          - stable
-        build: [linux, windows]
         include:
-          - build: linux
-            os: ubuntu-latest
-            rust: stable
-          - build: windows
-            os: windows-latest
-            rust: stable
+          - os: ubuntu-latest
+            target: i686-unknown-linux-gnu
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+          - os: windows-latest
+            target: i686-pc-windows-msvc
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
 
     steps:
-      - uses: actions/checkout@v2
-      - name: Install dependencies
+      - uses: actions/checkout@v4
+      - name: Install 32-bit C toolchain (Linux)
+        if: matrix.target == 'i686-unknown-linux-gnu'
         run: |
-          sudo dpkg --add-architecture i386
-          sudo apt update
-          sudo apt install gcc-multilib libssl-dev:i386 zlib1g:i386 -y
-        if: matrix.os == 'ubuntu-latest'
-      - run: rustup update ${{ matrix.toolchain }}  --no-self-update --force-non-host && rustup default ${{ matrix.toolchain }} --force-non-host
-      - run: cargo build --verbose
+          sudo apt-get update
+          sudo apt-get install -y gcc-multilib
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --verbose --target ${{ matrix.target }}
 
   rustfmt:
     name: Rustfmt
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@master
-      - name: Install dependencies
-        run: |
-          sudo dpkg --add-architecture i386
-          sudo apt update
-          sudo apt install gcc-multilib libssl-dev:i386 -y
-      - name: Install Rust
-        run: rustup update stable && rustup default stable && rustup component add rustfmt
-      - run: cargo fmt -- --check
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - run: cargo fmt --all -- --check
 
   clippy_check:
     name: Clippy
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Run Clippy
-        run: cargo clippy --all-targets --all-features
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo clippy --all-targets --all-features -- -D warnings
