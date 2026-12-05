@@ -1193,7 +1193,7 @@ impl Player {
     }
 
     pub fn get_id(&self) -> i32 {
-        functions::Player_GetID(self) as i32
+        functions::Player_GetID(self)
     }
     pub fn from_id(playerid: i32) -> Option<Player> {
         functions::Player_FromID(playerid)

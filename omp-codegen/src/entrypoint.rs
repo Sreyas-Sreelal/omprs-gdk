@@ -53,14 +53,13 @@ impl Parse for EntryArgs {
 pub fn create_main(args: TokenStream, input: TokenStream) -> TokenStream {
     let args = parse_macro_input!(args as EntryArgs);
 
-    let component_name = if args.name.is_some() {
-        args.name.unwrap()
+    let component_name = if let Some(name) = args.name {
+        name
     } else {
         Lit::from(LitStr::new("OMPRS Gamemode", Span::call_site().into()))
     };
 
-    let component_version = if args.version.is_some() {
-        let version = args.version.unwrap();
+    let component_version = if let Some(version) = args.version {
         quote!(#version)
     } else {
         quote!((0, 0, 0, 0))
