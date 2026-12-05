@@ -1,9 +1,14 @@
 use std::cell::Cell;
 use std::ffi::CString;
+/// Character encoding used when marshaling strings between Rust (`UTF-8`) and
+/// the open.mp / SA-MP client (which expects single-byte Windows ANSI code pages
+/// for non-ASCII text such as Cyrillic).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[non_exhaustive]
 pub enum CodePage {
+    /// Windows-1251 (Cyrillic)
     Windows1251,
+    /// UTF-8 passthrough (default)
     UTF8,
 }
 
@@ -21,6 +26,19 @@ thread_local! {
         const { Cell::new(encoding_rs::UTF_8) };
 }
 
+/// Sets the active [`CodePage`] used to encode outgoing `&str` arguments and
+/// decode incoming [`StringView`](crate::types::stringview::StringView) data
+/// on the current server thread.
+///
+/// Defaults to [`CodePage::UTF8`]. Call this once during startup (for example
+/// inside your `#[main]` function) if your server targets clients running under
+/// a non-UTF-8 Windows ANSI code page such as [`CodePage::Windows1251`].
+///
+/// ```no_run
+/// use omp_gdk::{set_code_page, CodePage};
+///
+/// set_code_page(CodePage::Windows1251);
+/// ```
 pub fn set_code_page(code_page: CodePage) {
     ACTIVE_ENCODING.set(code_page.into());
 }

@@ -52,5 +52,18 @@ omprs is a tool to develop open.mp gamemodes and components in Rust.
 
 8. Run your server
 
+## Character Encoding (Non-ASCII Text)
+By default, `omp` passes Rust's UTF-8 strings directly across the FFI boundary (`CodePage::UTF8`). Because the GTA:SA / SA-MP client expects single-byte Windows ANSI code pages for non-ASCII scripts (such as Windows-1251 for Cyrillic), configure the matching `CodePage` in your `#[main]` function:
+
+```rust
+use omp::{main, register, set_code_page, CodePage};
+
+#[main]
+pub fn game_main() {
+    set_code_page(CodePage::Windows1251);
+    register!(MyGM);
+}
+```
+
 
 
