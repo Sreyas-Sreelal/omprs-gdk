@@ -102,7 +102,7 @@ pub fn create_native(input: TokenStream) -> TokenStream {
         } else if param_type == "str" {
             let string_ident = Ident::new(&format!("{param_name}_cstring"), param_name.span());
             string_conversion_stmts
-                .push(quote!(let #string_ident = std::ffi::CString::new(#param_name).unwrap();));
+                .push(quote!(let #string_ident = crate::encoding::encode_string(#param_name);));
             orig_arg_list.push(quote!(#string_ident.as_ptr(),));
             param_list.push(quote!(#param_name: &#param_type,));
             orig_param_list.push(quote!(#param_name: *const std::ffi::c_char,))

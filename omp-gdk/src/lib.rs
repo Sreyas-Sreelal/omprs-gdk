@@ -12,14 +12,16 @@ pub mod types;
 mod events;
 mod scripting;
 
+pub mod encoding;
 mod runtime;
 
 use std::ffi::c_char;
 use std::os::raw::c_void;
 
+pub use encoding::{set_code_page, CodePage};
 pub use events::Events;
 pub use omp_codegen::main;
-pub use runtime::{Runtime, __terminate_event_chain};
+pub use runtime::{__terminate_event_chain, Runtime};
 pub use scripting::actors;
 pub use scripting::checkpoints;
 pub use scripting::classes;

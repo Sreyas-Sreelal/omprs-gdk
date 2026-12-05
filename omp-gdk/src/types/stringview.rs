@@ -17,8 +17,12 @@ impl StringView {
     }
 
     pub fn get_data(&self) -> String {
-        let cstr = unsafe { std::ffi::CStr::from_ptr(self.data) };
-        cstr.to_bytes().iter().map(|&c| c as char).collect()
+        if self.data.is_null() || self.size == 0 {
+            return String::new();
+        }
+        let bytes = unsafe { std::slice::from_raw_parts(self.data.cast::<u8>(), self.size) };
+        let end = bytes.iter().position(|&b| b == 0).unwrap_or(bytes.len());
+        crate::encoding::decode_string(&bytes[..end])
     }
 }
 
