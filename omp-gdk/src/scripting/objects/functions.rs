@@ -144,4 +144,6 @@ pub fn load_functions() {
     load_function!(PlayerObject_GetMaterial);
     load_function!(PlayerObject_GetMaterialText);
     load_function!(PlayerObject_IsNoCameraCollision);
+    load_function!(PlayerObject_FromID);
+    load_function!(PlayerObject_GetID);
 }
