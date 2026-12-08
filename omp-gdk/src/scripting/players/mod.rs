@@ -1064,12 +1064,12 @@ impl Player {
 
     /// Disable any initialized race checkpoints for a specific player, since you can only have one at any given time.
     pub fn disable_player_race_checkpoint(&self) -> bool {
-        checkpoints::functions::Checkpoint_Disable(self)
+        checkpoints::functions::RaceCheckpoint_Disable(self)
     }
 
     /// Check if the player is inside their current set race checkpoint (SetPlayerRaceCheckpoint).
     pub fn is_player_in_race_checkpoint(&self) -> bool {
-        checkpoints::functions::Checkpoint_IsPlayerIn(self)
+        checkpoints::functions::RaceCheckpoint_IsPlayerIn(self)
     }
 
     /// Check if the player currently has a checkpoint visible.
